@@ -1,0 +1,5039 @@
+
+  <!doctype html>
+  <html lang="en" class="no-js">
+    <head>
+      
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        
+        
+        
+          <link rel="canonical" href="https://tianbaiting.github.io/en/sci/cheatshet/network-diagnostics/">
+        
+        
+          <link rel="prev" href="../linux/">
+        
+        
+          <link rel="next" href="../nuclear_source/">
+        
+        <link rel="icon" href="../../../../assets/images/favicon.png">
+        <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.0.4">
+      
+      
+        
+          <title>网络检测工具与跨运营商路由排障手册 - TBT个人网站</title>
+        
+      
+      
+        <link rel="stylesheet" href="../../../../assets/stylesheets/main.9c788c91.min.css">
+        
+          
+          <link rel="stylesheet" href="../../../../assets/stylesheets/palette.2505c338.min.css">
+        
+        
+
+      
+      
+      
+        
+          
+          
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+          <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        
+      
+      
+        <link rel="stylesheet" href="../../../../css/timeago.css">
+      
+        <link rel="stylesheet" href="../../../../css/timeago.css">
+      
+        <link rel="stylesheet" href="../../../../css/counter.css">
+      
+        <link rel="stylesheet" href="../../../../css/graph.css">
+      
+      
+        <link rel="stylesheet" href="../../../../css/counter.css">
+      
+      <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+      
+        
+
+      
+      
+      
+    </head>
+    
+    
+      
+      
+      
+      
+      
+      <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="pink">
+    
+      <script src="../../../../js/scheme.js" type="text/javascript"></script>
+      
+      
+      <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+      <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+      <label class="md-overlay" for="__drawer"></label>
+      <div data-md-component="skip">
+        
+          
+          <a href="#网络检测工具与跨运营商路由排障手册" class="md-skip">
+            Skip to content
+          </a>
+        
+      </div>
+      <div data-md-component="announce">
+        
+      </div>
+      
+      
+        
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../" title="TBT个人网站" class="md-header__button md-logo" aria-label="TBT个人网站" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            TBT个人网站
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              网络检测工具与跨运营商路由排障手册
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="md-header__options">
+      <div class="md-header-nav__scheme md-header-nav__button md-source__icon md-icon">
+  <a
+    href="javascript:toggleScheme();"
+    title="Toggle theme"
+    class="theme-toggle"
+  >
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.5 2c-1.79 1.15-3 3.18-3 5.5s1.21 4.35 3.03 5.5C4.46 13 2 10.54 2 7.5A5.5 5.5 0 0 1 7.5 2m11.57 1.5 1.43 1.43L4.93 20.5 3.5 19.07 19.07 3.5m-6.18 2.43L11.41 5 9.97 6l.42-1.7L9 3.24l1.75-.12.58-1.65L12 3.1l1.73.03-1.35 1.13.51 1.67m-3.3 3.61-1.16-.73-1.12.78.34-1.32-1.09-.83 1.36-.09.45-1.29.51 1.27 1.36.03-1.05.87.4 1.31M19 13.5a5.5 5.5 0 0 1-5.5 5.5c-1.22 0-2.35-.4-3.26-1.07l7.69-7.69c.67.91 1.07 2.04 1.07 3.26m-4.4 6.58 2.77-1.15-.24 3.35-2.53-2.2m4.33-2.7 1.15-2.77 2.2 2.54-3.35.23m1.15-4.96-1.14-2.78 3.34.24-2.2 2.54M9.63 18.93l2.77 1.15-2.53 2.19-.24-3.34Z"/></svg>
+  </a>
+</div>
+
+
+  <div class="md-header__button md-lang">
+    
+      <a href="../../../../sci/cheatshet/network-diagnostics/" hreflang="zh">简体中文</a>
+    
+      <a href="./" hreflang="en">English</a>
+    
+  </div>
+
+    </div>
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7 0-.24-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91 1.61 0 2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08Z"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+      
+      <div class="md-container" data-md-component="container">
+        
+        
+          
+            
+              
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-tabs__inner md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+
+
+  <li class="md-tabs__item">
+    <a href="../../../" class="md-tabs__link">
+      Index
+    </a>
+  </li>
+
+      
+        
+  
+  
+
+
+  <li class="md-tabs__item">
+    <a href="../../../howtomakewebsite/" class="md-tabs__link">
+      网站制作
+    </a>
+  </li>
+
+      
+        
+  
+  
+
+
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../MickeyMiaoMiao/adblock/" class="md-tabs__link">
+        MickeyMiaoMiao
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+
+
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../life/flavor/" class="md-tabs__link">
+        Life
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+    
+  
+
+
+  
+  
+  
+    
+
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../bashrc/" class="md-tabs__link md-tabs__link--active">
+        Sci
+      </a>
+    </li>
+  
+
+  
+
+      
+        
+  
+  
+
+
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../%E6%97%A5%E6%9C%AC%E7%94%9F%E5%AD%98%E6%8C%87%E5%8D%97/japanese/" class="md-tabs__link">
+        日本生存指南
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+            
+          
+        
+        <main class="md-main" data-md-component="main">
+          <div class="md-main__inner md-grid">
+            
+              
+                
+                <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                  <div class="md-sidebar__scrollwrap">
+                    <div class="md-sidebar__inner">
+                      
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../" title="TBT个人网站" class="md-nav__button md-logo" aria-label="TBT个人网站" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    TBT个人网站
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        Index
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../howtomakewebsite/" class="md-nav__link">
+        网站制作
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3" type="checkbox" id="__nav_3" >
+      
+      
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+      
+      
+        <label class="md-nav__link" for="__nav_3" tabindex="0" aria-expanded="false">
+          MickeyMiaoMiao
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="MickeyMiaoMiao" data-md-level="1">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          MickeyMiaoMiao
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../MickeyMiaoMiao/adblock/" class="md-nav__link">
+        adblock 元素
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../MickeyMiaoMiao/citetree/" class="md-nav__link">
+        引文网络
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../MickeyMiaoMiao/firefoxplug/" class="md-nav__link">
+        浏览器插件
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../MickeyMiaoMiao/gost/" class="md-nav__link">
+        gost 代理
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../MickeyMiaoMiao/linuxUseWin/" class="md-nav__link">
+        linuxUseWin
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../MickeyMiaoMiao/opvpn/" class="md-nav__link">
+        opvpn
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3_7" type="checkbox" id="__nav_3_7" >
+      
+      
+        
+          
+        
+          
+        
+          
+        
+          
+        
+      
+      
+        <label class="md-nav__link" for="__nav_3_7" tabindex="0" aria-expanded="false">
+          Useful tips
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Useful tips" data-md-level="2">
+        <label class="md-nav__title" for="__nav_3_7">
+          <span class="md-nav__icon md-icon"></span>
+          Useful tips
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../MickeyMiaoMiao/useful_tips/overleaf_vscode%E6%8F%92%E4%BB%B6/" class="md-nav__link">
+        overleaf插件
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../MickeyMiaoMiao/useful_tips/%E5%88%A9%E7%94%A8%E7%A7%BB%E5%8A%A8%E8%AE%BE%E5%A4%87%E5%88%86%E5%B1%8F/" class="md-nav__link">
+        移动设备作为电脑的分屏
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../MickeyMiaoMiao/useful_tips/%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85%E5%A4%9A%E4%B8%AA%E7%89%88%E6%9C%AC%E7%9A%84vscode/" class="md-nav__link">
+        如何安装多个版本的code
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../MickeyMiaoMiao/useful_tips/%E6%9C%89%E8%B6%A3%E7%9A%84%E6%8F%92%E4%BB%B6/" class="md-nav__link">
+        有趣的插件
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_4" type="checkbox" id="__nav_4" >
+      
+      
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+      
+      
+        <label class="md-nav__link" for="__nav_4" tabindex="0" aria-expanded="false">
+          Life
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Life" data-md-level="1">
+        <label class="md-nav__title" for="__nav_4">
+          <span class="md-nav__icon md-icon"></span>
+          Life
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../life/flavor/" class="md-nav__link">
+        川菜味型
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../life/schedule/" class="md-nav__link">
+        作息时间表
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../life/subtleSCI/" class="md-nav__link">
+        subtle definition in sci
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../life/twist/" class="md-nav__link">
+        手腕不适尺侧腕屈肌 与 肱桡肌
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../life/z30_DeepSky/" class="md-nav__link">
+        深空摄影
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../life/%E7%84%A6%E8%99%91/" class="md-nav__link">
+        焦虑
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../life/%E9%A3%9F%E7%89%A9%E4%B8%AD%E6%AF%92/" class="md-nav__link">
+        易发中毒食物
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../life/%E9%A3%9F%E7%89%A9%E5%AE%89%E5%85%A8%E6%B8%A9%E5%BA%A6/" class="md-nav__link">
+        食物安全温度
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_4_9" type="checkbox" id="__nav_4_9" >
+      
+      
+        
+          
+        
+          
+        
+          
+        
+          
+        
+      
+      
+        <label class="md-nav__link" for="__nav_4_9" tabindex="0" aria-expanded="false">
+          Workout
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Workout" data-md-level="2">
+        <label class="md-nav__title" for="__nav_4_9">
+          <span class="md-nav__icon md-icon"></span>
+          Workout
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../life/workout/%E4%BA%8C%E5%93%88%E8%83%8C%E9%83%A8/" class="md-nav__link">
+        二哈背部
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../life/workout/%E8%82%A9%E8%83%9B/" class="md-nav__link">
+        肩胛
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../life/workout/%E9%AA%A8%E7%9B%86/" class="md-nav__link">
+        骨盆 Pelvis
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../life/workout/%E9%AA%A8%E7%9B%86kai/" class="md-nav__link">
+        骨盆kai
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_4_10" type="checkbox" id="__nav_4_10" >
+      
+      
+        
+          
+        
+          
+        
+      
+      
+        <label class="md-nav__link" for="__nav_4_10" tabindex="0" aria-expanded="false">
+          健康
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="健康" data-md-level="2">
+        <label class="md-nav__title" for="__nav_4_10">
+          <span class="md-nav__icon md-icon"></span>
+          健康
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../life/%E5%81%A5%E5%BA%B7/workout_diet/" class="md-nav__link">
+        营养
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../life/%E5%81%A5%E5%BA%B7/%E9%BC%BB%E7%82%8E/" class="md-nav__link">
+        鼻炎管理
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+    
+  
+  
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_5" type="checkbox" id="__nav_5" checked>
+      
+      
+        
+          
+        
+          
+        
+          
+        
+          
+        
+      
+      
+        <label class="md-nav__link" for="__nav_5" tabindex="0" aria-expanded="true">
+          Sci
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Sci" data-md-level="1">
+        <label class="md-nav__title" for="__nav_5">
+          <span class="md-nav__icon md-icon"></span>
+          Sci
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+    
+  
+  
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_5_1" type="checkbox" id="__nav_5_1" checked>
+      
+      
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+      
+      
+        <label class="md-nav__link" for="__nav_5_1" tabindex="0" aria-expanded="true">
+          Cheatshet
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Cheatshet" data-md-level="2">
+        <label class="md-nav__title" for="__nav_5_1">
+          <span class="md-nav__icon md-icon"></span>
+          Cheatshet
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bashrc/" class="md-nav__link">
+        Bashrc
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../debian_printer_connection/" class="md-nav__link">
+        Debian 接网络打印机
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker/" class="md-nav__link">
+        Docker
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../git/" class="md-nav__link">
+        git cheatsheat
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux/" class="md-nav__link">
+        Linux
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          网络检测工具与跨运营商路由排障手册
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        网络检测工具与跨运营商路由排障手册
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-先理解各层工具在测什么" class="md-nav__link">
+    0. 先理解：各层工具在测什么
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-不用-sudo-的常用命令" class="md-nav__link">
+    1. 不用 sudo 的常用命令
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 不用 sudo 的常用命令">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-linux--macos先按问题选择工具" class="md-nav__link">
+    1.1 Linux / macOS：先按问题选择工具
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-windows普通-powershell不要求管理员" class="md-nav__link">
+    1.2 Windows（普通 PowerShell，不要求管理员）
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-强制对比-ipv4-和-ipv6" class="md-nav__link">
+    1.3 强制对比 IPv4 和 IPv6
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-ncnetcat怎么理解不用死记短参数" class="md-nav__link">
+    2. nc（netcat）怎么理解，不用死记短参数
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-curl把连不上和应用报错分开" class="md-nav__link">
+    3. curl：把“连不上”和“应用报错”分开
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-traceroute--tracepath--mtr路由怎么看" class="md-nav__link">
+    4. traceroute / tracepath / mtr：路由怎么看
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-dnsipasnbgp-的区别" class="md-nav__link">
+    5. DNS、IP、ASN、BGP 的区别
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-在线检测网站总表" class="md-nav__link">
+    6. 在线检测网站总表
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-专项案例hostwinds-ipv4-对-cernet-不通但电信可通" class="md-nav__link">
+    7. 专项案例：Hostwinds IPv4 对 CERNET 不通，但电信可通
+  </a>
+  
+    <nav class="md-nav" aria-label="7. 专项案例：Hostwinds IPv4 对 CERNET 不通，但电信可通">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#已知观察" class="md-nav__link">
+    已知观察
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#尚待排除的可能性" class="md-nav__link">
+    尚待排除的可能性
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#不需要管理员权限的最小实验" class="md-nav__link">
+    不需要管理员权限的最小实验
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hostwinds-侧的验证需要管理员root-权限" class="md-nav__link">
+    Hostwinds 侧的验证（需要管理员/root 权限）
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#判断哪些-hostwinds-ip-被-cernet-阻断" class="md-nav__link">
+    判断哪些 Hostwinds IP 被 CERNET 阻断
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#可能的解决办法" class="md-nav__link">
+    可能的解决办法
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-一分钟选工具按问题" class="md-nav__link">
+    8. 一分钟选工具（按问题）
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-参数速记优先记含义不记字母" class="md-nav__link">
+    9. 参数速记：优先记含义，不记字母
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-参考链接" class="md-nav__link">
+    10. 参考链接
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nuclear_source/" class="md-nav__link">
+        ☢ 精选核科学资源 ☢
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../number_order_dimension/" class="md-nav__link">
+        数量级估计
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../root_geant4_install/" class="md-nav__link">
+        Root geant4 install
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scattering_faddeev/" class="md-nav__link">
+        散射理论与 Faddeev 方程
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../screen/" class="md-nav__link">
+        screen
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shell/" class="md-nav__link">
+        Shell
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../site/" class="md-nav__link">
+        网页相关知识
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tailscale_dns_refused/" class="md-nav__link">
+        Tailscale MagicDNS 冷查询 REFUSED：从 direct 模式切回 systemd-resolved
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../termux/" class="md-nav__link">
+        termux 运行ubuntu
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tmux/" class="md-nav__link">
+        tmux 常用命令与快捷键速查表
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vimrc/" class="md-nav__link">
+        vim配置文件
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_5_2" type="checkbox" id="__nav_5_2" >
+      
+      
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+      
+      
+        <label class="md-nav__link" for="__nav_5_2" tabindex="0" aria-expanded="false">
+          Minimal code
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Minimal code" data-md-level="2">
+        <label class="md-nav__title" for="__nav_5_2">
+          <span class="md-nav__icon md-icon"></span>
+          Minimal code
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/HighPerfomenceCompute/" class="md-nav__link">
+        高效能计算
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/Operating_system/" class="md-nav__link">
+        装系统
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/c%2B%2Bproject/" class="md-nav__link">
+        c++项目
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/cernrootData/" class="md-nav__link">
+        CERN ROOT 数据结构
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/cernrootDic/" class="md-nav__link">
+        root 字典
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/class_dataTransport/" class="md-nav__link">
+        类间数据依赖与解耦
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/cmake/" class="md-nav__link">
+        cmake项目
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/color_scheme/" class="md-nav__link">
+        Color Scheme in Scientific Visualization
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/cpp_package/" class="md-nav__link">
+        cpp 包管理 以及 依赖管理
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/ctags/" class="md-nav__link">
+        ctags 使用教程（C/C++）
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/env_manage/" class="md-nav__link">
+        环境管理
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/format_guidelines/" class="md-nav__link">
+        Formatting Guidelines
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/freerdp_disconnect/" class="md-nav__link">
+        FreeRDP 正确退出
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/fzf/" class="md-nav__link">
+        FZF 模糊搜索工具完全教程
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/gdb/" class="md-nav__link">
+        gdb 调试
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/geant4_oop/" class="md-nav__link">
+        Geant4 面向对象设计
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/gemni_use_wen2cli/" class="md-nav__link">
+        Gemini 限制与付费
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/getEnv/" class="md-nav__link">
+        获取环境变量
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/git/" class="md-nav__link">
+        Git
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/jupyternotebook/" class="md-nav__link">
+        Jupyter Notebook
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/jupytext/" class="md-nav__link">
+        jupytext 工作流（Git 追踪 .py，而不是 .ipynb）
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/latex_graphics/" class="md-nav__link">
+        latex include graphics
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/linux_swap/" class="md-nav__link">
+        swap linux
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/local_rag/" class="md-nav__link">
+        本地论文 RAG
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/log/" class="md-nav__link">
+        日志记录
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/project_structure/" class="md-nav__link">
+        核物理项目目录结构
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/python_def_class/" class="md-nav__link">
+        python 定义类
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/python_lib_self/" class="md-nav__link">
+        python 包的创建与使用
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/python_venv/" class="md-nav__link">
+        Python 虚拟环境
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/root-httpserver/" class="md-nav__link">
+        ROOT THttpServer：在线直方图的 Web API
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/rootFindLib/" class="md-nav__link">
+        ROOT 库管理与单元测试
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/root_opener/" class="md-nav__link">
+        ROOT 文件默认浏览器
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/root_plot/" class="md-nav__link">
+        root_plot
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/root_visual_geant4/" class="md-nav__link">
+        Root visual geant4
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/server_clouddirve/" class="md-nav__link">
+        私有云盘搭建
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/server_clouddirve_example/" class="md-nav__link">
+        Server clouddirve example
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/sshfs/" class="md-nav__link">
+        sshfs：把远程目录当本地盘用
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/system_runtime_check/" class="md-nav__link">
+        查找运行进程与远程会话
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/termux/" class="md-nav__link">
+        Termux 装 Ubuntu + VS Code
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/undohistory/" class="md-nav__link">
+        历史：前进、后退与分叉
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/vim_neovim/" class="md-nav__link">
+        Vim neovim
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/vscode_env_path/" class="md-nav__link">
+        Vscode env path
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/vscode_lsp/" class="md-nav__link">
+        VS Code C/C++ include 报错
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/vscode_plug/" class="md-nav__link">
+        VS Code 插件开发指南
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/vscodetunnel/" class="md-nav__link">
+        VS Code Tunnel
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/vscodevimPlug/" class="md-nav__link">
+        vscode vim 插件
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/yazi/" class="md-nav__link">
+        快捷键
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/zsh/" class="md-nav__link">
+        Zsh 环境一键配置脚本
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_code/%E5%BE%85%E8%A7%A3%E5%86%B3%E7%9A%84%E5%B0%8F%E9%97%AE%E9%A2%98/" class="md-nav__link">
+        to be solved
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_5_3" type="checkbox" id="__nav_5_3" >
+      
+      
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+      
+      
+        <label class="md-nav__link" for="__nav_5_3" tabindex="0" aria-expanded="false">
+          Minimal theory
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Minimal theory" data-md-level="2">
+        <label class="md-nav__title" for="__nav_5_3">
+          <span class="md-nav__icon md-icon"></span>
+          Minimal theory
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/TransmissionLineEq/" class="md-nav__link">
+        TransmissionLineEq
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/dead_time/" class="md-nav__link">
+        Dead time
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/directProductAndSum/" class="md-nav__link">
+        直积 / 直和 / 张量积 辨析
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/functionalAna_SpecThe/" class="md-nav__link">
+        泛函分析和谱理论初步
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/ladderOpearator/" class="md-nav__link">
+        升降算符的构造
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/linearspace/" class="md-nav__link">
+        线性空间、对偶空间与量子态
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/qft_schwartz_ref/" class="md-nav__link">
+        Schwartz QFT 资源
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/qft_whatisfield/" class="md-nav__link">
+        Qft whatisfield
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/resolvent/" class="md-nav__link">
+        resolvent
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/resolvent_resonateState/" class="md-nav__link">
+        共振态 resolvent
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/riggedHilbertSpace/" class="md-nav__link">
+        装备希尔伯特空间与 Dirac 形式的严格化
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatering_theory/" class="md-nav__link">
+        散射理论
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheoryBook/" class="md-nav__link">
+        散射理论书籍推荐
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/tensor_product_completeness/" class="md-nav__link">
+        张量积完备性
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_5_3_15" type="checkbox" id="__nav_5_3_15" >
+      
+      
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+      
+      
+        <label class="md-nav__link" for="__nav_5_3_15" tabindex="0" aria-expanded="false">
+          functionnalAna
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="functionnalAna" data-md-level="3">
+        <label class="md-nav__title" for="__nav_5_3_15">
+          <span class="md-nav__icon md-icon"></span>
+          functionnalAna
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/functionnalAna/C0xu/" class="md-nav__link">
+        泛函序言
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/functionnalAna/C1space/" class="md-nav__link">
+        空间
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/functionnalAna/C2operatorFunctional/" class="md-nav__link">
+        算子和泛函 -空间上的作用
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/functionnalAna/C3fourFundamentalTheo/" class="md-nav__link">
+        泛函四大基石定理
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/functionnalAna/C4spectral/" class="md-nav__link">
+        谱理论
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/functionnalAna/C5unboudPhysics/" class="md-nav__link">
+        无界算子和量子力学中的应用
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/functionnalAna/RHS/" class="md-nav__link">
+        装备希尔伯特空间
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_5_3_16" type="checkbox" id="__nav_5_3_16" >
+      
+      
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+      
+      
+        <label class="md-nav__link" for="__nav_5_3_16" tabindex="0" aria-expanded="false">
+          scatteringTheory
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="scatteringTheory" data-md-level="3">
+        <label class="md-nav__title" for="__nav_5_3_16">
+          <span class="md-nav__icon md-icon"></span>
+          scatteringTheory
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/01_friedrichsModel/" class="md-nav__link">
+        ch01 Friedrichs 模型
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/02_Green_operator/" class="md-nav__link">
+        ch02 格林算符与格林函数
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/03_S_matrix_and_cross_section/" class="md-nav__link">
+        ch03 S 矩阵与散射截面
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/04_T_and_U_operators/" class="md-nav__link">
+        ch04 从波算符到 T 算符，再到三体 AGS 的 U 算符
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/05_partial_wave_projection/" class="md-nav__link">
+        ch05 分波投影与角动量耦合：从抽象算符到数值可解方程
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/06_polarization_formalism/" class="md-nav__link">
+        ch06 极化形式与自旋观测量
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/07_coulomb_scattering/" class="md-nav__link">
+        ch07 Coulomb 散射的完整形式
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/08_dwba/" class="md-nav__link">
+        ch08 畸变波 Born 近似
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/09_time_reversal_detailed_balance/" class="md-nav__link">
+        ch09 时间反演与细致平衡
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/10_jost_analyticity/" class="md-nav__link">
+        ch10 Jost 函数与解析性
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/11_effective_range_levinson/" class="md-nav__link">
+        ch11 有效力程理论与 Levinson 系统化
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/99_appendix_EST_seperable_HVH_Esym/" class="md-nav__link">
+        appendix · Woods-Saxon 光学势的 EST Separable 化及其与对称能的联系
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_5_3_16_13" type="checkbox" id="__nav_5_3_16_13" >
+      
+      
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+      
+      
+        <label class="md-nav__link" for="__nav_5_3_16_13" tabindex="0" aria-expanded="false">
+          Examples
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Examples" data-md-level="4">
+        <label class="md-nav__title" for="__nav_5_3_16_13">
+          <span class="md-nav__icon md-icon"></span>
+          Examples
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/examples/01_1d_delta/" class="md-nav__link">
+        一维 delta 势
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/examples/02_square_well_3d/" class="md-nav__link">
+        三维方阱 s 波散射
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/examples/03_delta_shell/" class="md-nav__link">
+        三维 delta 壳层势的散射与共振
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/examples/04_yukawa/" class="md-nav__link">
+        Yukawa 势与 Born 近似
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/examples/05_separable_rank1/" class="md-nav__link">
+        秩 1 separable 势与解析 T 矩阵
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/examples/06_numerical_pipeline/" class="md-nav__link">
+        数值实验：分波相移与截面的统一流程
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/examples/07_well_barrier_1d/" class="md-nav__link">
+        一维势阱加势垒：α 衰变图像
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/examples/08_centrifugal_barrier/" class="md-nav__link">
+        离心位垒与高分波 shape 共振
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/examples/09_feshbach_two_channel/" class="md-nav__link">
+        双通道 Feshbach 共振
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/examples/10_polarization_demo/" class="md-nav__link">
+        极化散射的数值演示
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/examples/11_coulomb_demo/" class="md-nav__link">
+        Coulomb 散射的数值演示
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/examples/12_dwba_demo/" class="md-nav__link">
+        DWBA 数值演示
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/examples/13_jost_demo/" class="md-nav__link">
+        Jost 函数的数值演示
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../minimal_theory/scatteringTheory/examples/14_ere_levinson_demo/" class="md-nav__link">
+        有效力程展开与 Levinson 定理的数值演示
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_5_4" type="checkbox" id="__nav_5_4" >
+      
+      
+        
+          
+        
+          
+        
+          
+        
+          
+        
+      
+      
+        <label class="md-nav__link" for="__nav_5_4" tabindex="0" aria-expanded="false">
+          Project
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Project" data-md-level="2">
+        <label class="md-nav__title" for="__nav_5_4">
+          <span class="md-nav__icon md-icon"></span>
+          Project
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/example/" class="md-nav__link">
+        hello world
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_5_4_2" type="checkbox" id="__nav_5_4_2" >
+      
+      
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+      
+      
+        <label class="md-nav__link" for="__nav_5_4_2" tabindex="0" aria-expanded="false">
+          D polar exp
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="D polar exp" data-md-level="3">
+        <label class="md-nav__title" for="__nav_5_4_2">
+          <span class="md-nav__icon md-icon"></span>
+          D polar exp
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/D_polar_exp/Sipm_PMT/" class="md-nav__link">
+        Sipm PMT参数对比
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/D_polar_exp/caogao/" class="md-nav__link">
+        Caogao
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/D_polar_exp/d_breakup_theory/" class="md-nav__link">
+        氘核破裂理论上可以如何计算
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/D_polar_exp/faddeevWPCD/" class="md-nav__link">
+        faddeevWPCD
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/D_polar_exp/lane_hvh_esym/" class="md-nav__link">
+        Lane 关系、光学势、EST 展开与 HVH 推导对称能
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/D_polar_exp/my_polarimeter/" class="md-nav__link">
+        My polarimeter
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/D_polar_exp/other_polarmeter/" class="md-nav__link">
+        Polarimeters in Other Research Groups
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/D_polar_exp/polar_measure_and_axis/" class="md-nav__link">
+        Deuteron polarization measurement and polarization-axis determination
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/D_polar_exp/riken_web_source/" class="md-nav__link">
+        riken 常见资源
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/D_polar_exp/scintillator/" class="md-nav__link">
+        闪烁体光产额
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/D_polar_exp/spherical_operator/" class="md-nav__link">
+        sperical operator &amp; cartesian operator
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/D_polar_exp/stastic/" class="md-nav__link">
+        统计
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/D_polar_exp/sw-api/" class="md-nav__link">
+        solidworks api接口
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/D_polar_exp/todo_list/" class="md-nav__link">
+        To do list
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_5_4_3" type="checkbox" id="__nav_5_4_3" >
+      
+      
+        
+          
+        
+          
+        
+          
+        
+          
+        
+      
+      
+        <label class="md-nav__link" for="__nav_5_4_3" tabindex="0" aria-expanded="false">
+          Faddeev
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Faddeev" data-md-level="3">
+        <label class="md-nav__title" for="__nav_5_4_3">
+          <span class="md-nav__icon md-icon"></span>
+          Faddeev
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/faddeev/PeopelTree/" class="md-nav__link">
+        faddeev 学术谱系图
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/faddeev/construct_basis/" class="md-nav__link">
+        Construct basis
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/faddeev/faddeev_WavePacket/" class="md-nav__link">
+        faddeev方程 的Wave-packet continuum discretisation
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/faddeev/spaceAna3body/" class="md-nav__link">
+        ! https://zhuanlan.zhihu.com/p/2075927998927221626
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_5_4_4" type="checkbox" id="__nav_5_4_4" >
+      
+      
+        
+          
+        
+          
+        
+          
+        
+          
+        
+      
+      
+        <label class="md-nav__link" for="__nav_5_4_4" tabindex="0" aria-expanded="false">
+          Samurai
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Samurai" data-md-level="3">
+        <label class="md-nav__title" for="__nav_5_4_4">
+          <span class="md-nav__icon md-icon"></span>
+          Samurai
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/samurai/detector_samurai/" class="md-nav__link">
+        SAMURAI Charged Particle Detectors
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/samurai/pdc/" class="md-nav__link">
+        Pdc
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_5_4_4_3" type="checkbox" id="__nav_5_4_4_3" >
+      
+      
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+      
+      
+        <label class="md-nav__link" for="__nav_5_4_4_3" tabindex="0" aria-expanded="false">
+          Anaroot
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Anaroot" data-md-level="4">
+        <label class="md-nav__title" for="__nav_5_4_4_3">
+          <span class="md-nav__icon md-icon"></span>
+          Anaroot
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/samurai/anaroot/RIDF/" class="md-nav__link">
+        RIDF Data Block
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/samurai/anaroot/anaroot/" class="md-nav__link">
+        ANAROOT 综合分析框架：
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/samurai/anaroot/anaroot2version/" class="md-nav__link">
+        ANAROOT documentation
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/samurai/anaroot/anaroot_decoder/" class="md-nav__link">
+        Anaroot decoder
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/samurai/anaroot/anaroot_nebula/" class="md-nav__link">
+        Anaroot nebula
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/samurai/anaroot/anaroot_nebula_reconstructionfunction/" class="md-nav__link">
+        TArtCalibNEBULA::ReconstructData — Full Walk-through
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/samurai/anaroot/anaroot_pdc/" class="md-nav__link">
+        ANAROOT Libraries for PDC Analysis
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_5_4_4_4" type="checkbox" id="__nav_5_4_4_4" >
+      
+      
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+      
+      
+        <label class="md-nav__link" for="__nav_5_4_4_4" tabindex="0" aria-expanded="false">
+          Smsimulator
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Smsimulator" data-md-level="4">
+        <label class="md-nav__title" for="__nav_5_4_4_4">
+          <span class="md-nav__icon md-icon"></span>
+          Smsimulator
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/samurai/smsimulator/FDC2/" class="md-nav__link">
+        FDC2
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/samurai/smsimulator/PDC/" class="md-nav__link">
+        PDC Drift Chamber Simulation Plan
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/samurai/smsimulator/nebula_simlulator/" class="md-nav__link">
+        Nebula simlulator
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/samurai/smsimulator/smsimulator/" class="md-nav__link">
+        smsimultor
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/samurai/smsimulator/smsimulator_tutor/" class="md-nav__link">
+        smsimulator 教学
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_6" type="checkbox" id="__nav_6" >
+      
+      
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+      
+      
+        <label class="md-nav__link" for="__nav_6" tabindex="0" aria-expanded="false">
+          日本生存指南
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="日本生存指南" data-md-level="1">
+        <label class="md-nav__title" for="__nav_6">
+          <span class="md-nav__icon md-icon"></span>
+          日本生存指南
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%97%A5%E6%9C%AC%E7%94%9F%E5%AD%98%E6%8C%87%E5%8D%97/japanese/" class="md-nav__link">
+        Japanese
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%97%A5%E6%9C%AC%E7%94%9F%E5%AD%98%E6%8C%87%E5%8D%97/%E5%8E%BB%E6%97%A5%E6%9C%AC%E5%89%8D%E6%89%93%E5%8C%85/" class="md-nav__link">
+        登机前打包
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%97%A5%E6%9C%AC%E7%94%9F%E5%AD%98%E6%8C%87%E5%8D%97/%E5%90%83/" class="md-nav__link">
+        吃
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%97%A5%E6%9C%AC%E7%94%9F%E5%AD%98%E6%8C%87%E5%8D%97/%E5%9E%83%E5%9C%BE%E5%88%86%E7%B1%BB/" class="md-nav__link">
+        垃圾分类
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%97%A5%E6%9C%AC%E7%94%9F%E5%AD%98%E6%8C%87%E5%8D%97/%E6%8E%A5%E6%94%B6%E5%BF%AB%E9%80%92/" class="md-nav__link">
+        接受快递
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%97%A5%E6%9C%AC%E7%94%9F%E5%AD%98%E6%8C%87%E5%8D%97/%E6%97%A5%E7%89%88%E6%89%8B%E6%9C%BAfelica%E8%8A%AF%E7%89%87/" class="md-nav__link">
+        Xperia 日版刷机后 FeliCa/Suica
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%97%A5%E6%9C%AC%E7%94%9F%E5%AD%98%E6%8C%87%E5%8D%97/%E7%94%B5%E5%AD%90%E6%94%AF%E4%BB%98-%E4%BA%A4%E9%80%9A%E5%8D%A1/" class="md-nav__link">
+        日本电子支付 - 交通卡
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%97%A5%E6%9C%AC%E7%94%9F%E5%AD%98%E6%8C%87%E5%8D%97/%E7%94%B5%E8%AF%9D%E5%8D%A1/" class="md-nav__link">
+        电话卡
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%97%A5%E6%9C%AC%E7%94%9F%E5%AD%98%E6%8C%87%E5%8D%97/%E8%90%BD%E5%9C%B0todo/" class="md-nav__link">
+        落地事宜
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E6%97%A5%E6%9C%AC%E7%94%9F%E5%AD%98%E6%8C%87%E5%8D%97/%E9%93%B6%E8%A1%8C%E5%8D%A1/" class="md-nav__link">
+        银行卡
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                    </div>
+                  </div>
+                </div>
+              
+              
+                
+                <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                  <div class="md-sidebar__scrollwrap">
+                    <div class="md-sidebar__inner">
+                      
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-先理解各层工具在测什么" class="md-nav__link">
+    0. 先理解：各层工具在测什么
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-不用-sudo-的常用命令" class="md-nav__link">
+    1. 不用 sudo 的常用命令
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 不用 sudo 的常用命令">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-linux--macos先按问题选择工具" class="md-nav__link">
+    1.1 Linux / macOS：先按问题选择工具
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-windows普通-powershell不要求管理员" class="md-nav__link">
+    1.2 Windows（普通 PowerShell，不要求管理员）
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-强制对比-ipv4-和-ipv6" class="md-nav__link">
+    1.3 强制对比 IPv4 和 IPv6
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-ncnetcat怎么理解不用死记短参数" class="md-nav__link">
+    2. nc（netcat）怎么理解，不用死记短参数
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-curl把连不上和应用报错分开" class="md-nav__link">
+    3. curl：把“连不上”和“应用报错”分开
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-traceroute--tracepath--mtr路由怎么看" class="md-nav__link">
+    4. traceroute / tracepath / mtr：路由怎么看
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-dnsipasnbgp-的区别" class="md-nav__link">
+    5. DNS、IP、ASN、BGP 的区别
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-在线检测网站总表" class="md-nav__link">
+    6. 在线检测网站总表
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-专项案例hostwinds-ipv4-对-cernet-不通但电信可通" class="md-nav__link">
+    7. 专项案例：Hostwinds IPv4 对 CERNET 不通，但电信可通
+  </a>
+  
+    <nav class="md-nav" aria-label="7. 专项案例：Hostwinds IPv4 对 CERNET 不通，但电信可通">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#已知观察" class="md-nav__link">
+    已知观察
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#尚待排除的可能性" class="md-nav__link">
+    尚待排除的可能性
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#不需要管理员权限的最小实验" class="md-nav__link">
+    不需要管理员权限的最小实验
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hostwinds-侧的验证需要管理员root-权限" class="md-nav__link">
+    Hostwinds 侧的验证（需要管理员/root 权限）
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#判断哪些-hostwinds-ip-被-cernet-阻断" class="md-nav__link">
+    判断哪些 Hostwinds IP 被 CERNET 阻断
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#可能的解决办法" class="md-nav__link">
+    可能的解决办法
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-一分钟选工具按问题" class="md-nav__link">
+    8. 一分钟选工具（按问题）
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-参数速记优先记含义不记字母" class="md-nav__link">
+    9. 参数速记：优先记含义，不记字母
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-参考链接" class="md-nav__link">
+    10. 参考链接
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                    </div>
+                  </div>
+                </div>
+                
+              
+            
+            
+              <div class="md-content" data-md-component="content">
+                <article class="md-content__inner md-typeset">
+                  
+                    
+
+
+
+<h1 id="网络检测工具与跨运营商路由排障手册">网络检测工具与跨运营商路由排障手册<a class="headerlink" href="#网络检测工具与跨运营商路由排障手册" title="Permanent link">#</a></h1>
+<blockquote>
+<p>适用：Linux / macOS / Windows；包括无 <code>sudo</code> 权限的学校或实验室主机。<br />
+示例目标：Hostwinds <code>104.168.141.83</code>；域名 <code>tbt73.duckdns.org</code>。<br />
+更新：2026-11-07。在线平台的节点和配额会变化，使用前确认页面实际可选的探针。</p>
+</blockquote>
+<h2 id="0-先理解各层工具在测什么">0. 先理解：各层工具在测什么<a class="headerlink" href="#0-先理解各层工具在测什么" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>层次 / 问题</th>
+<th>典型工具</th>
+<th>成功说明</th>
+<th>边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DNS：名字→地址</td>
+<td><code>dig</code>、<code>nslookup</code></td>
+<td>拿到 A / AAAA 记录</td>
+<td>地址可达性另测</td>
+</tr>
+<tr>
+<td>ICMP：回声响应</td>
+<td><code>ping</code></td>
+<td>ICMP 往返正常，有 RTT</td>
+<td>ICMP 被过滤 ≠ TCP 也不通</td>
+</tr>
+<tr>
+<td>TCP：能否握手</td>
+<td><code>nc</code>、<code>curl</code>、<code>Test-NetConnection</code>、在线 TCPing</td>
+<td>SYN→SYN-ACK→ACK 完成</td>
+<td>握手成功 ≠ 应用层正常</td>
+</tr>
+<tr>
+<td>UDP：应用收发</td>
+<td>协议专用客户端、双端抓包</td>
+<td>特定 UDP 应用响应</td>
+<td><code>nc -u</code> 不报错不代表对端收到</td>
+</tr>
+<tr>
+<td>路径：经过哪些节点</td>
+<td><code>traceroute</code>、<code>tracepath</code>、<code>tracert</code></td>
+<td>部分路径节点 IP/RTT</td>
+<td><code>* * *</code> 只是该跳未回应探测</td>
+</tr>
+<tr>
+<td>路由归属</td>
+<td>BGP.tools、RIPEstat、Team Cymru</td>
+<td>IP 前缀 / 起源 ASN / AS_PATH</td>
+<td>查归属，查不出封锁名单</td>
+</tr>
+<tr>
+<td>应用层</td>
+<td><code>curl</code>、<code>ssh</code>、VPN 客户端</td>
+<td>该业务可用</td>
+<td>一种业务的结果不覆盖其他端口/协议</td>
+</tr>
+</tbody>
+</table>
+<p><strong>连接有去程和回程。</strong> TCP 三次握手需要 SYN、SYN-ACK、ACK 分别在两个方向完成。服务器收到 SYN 但客户端始终 <code>SYN-SENT</code>，要靠服务器抓包判断 SYN-ACK 有没有发出、发出后是否被回程丢弃。同理，两端发起的 traceroute 走的是不同方向，探测包也未必跟着真实 TCP 流量。</p>
+<hr />
+<h2 id="1-不用-sudo-的常用命令">1. 不用 sudo 的常用命令<a class="headerlink" href="#1-不用-sudo-的常用命令" title="Permanent link">#</a></h2>
+<h3 id="11-linux--macos先按问题选择工具">1.1 Linux / macOS：先按问题选择工具<a class="headerlink" href="#11-linux--macos先按问题选择工具" title="Permanent link">#</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># 问题 A：目标 IPv4 是否回应 ICMP？</span>
+ping<span class="w"> </span>-c<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="m">104</span>.168.141.83
+
+<span class="c1"># 问题 B：443 端口的 TCP 能不能连接？</span>
+nc<span class="w"> </span>-vz<span class="w"> </span>-w<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="m">104</span>.168.141.83<span class="w"> </span><span class="m">443</span>
+
+<span class="c1"># 问题 C：普通路径经过哪些路由器？</span>
+traceroute<span class="w"> </span><span class="m">104</span>.168.141.83
+
+<span class="c1"># 问题 D：Linux 上更适合无 sudo 用户的路径检测（若已安装）</span>
+tracepath<span class="w"> </span><span class="m">104</span>.168.141.83
+
+<span class="c1"># 问题 E：域名的 IPv4 和 IPv6 分别是什么？</span>
+dig<span class="w"> </span>+short<span class="w"> </span>A<span class="w"> </span>tbt73.duckdns.org
+dig<span class="w"> </span>+short<span class="w"> </span>AAAA<span class="w"> </span>tbt73.duckdns.org
+
+<span class="c1"># 问题 F：从当前网络出去时，自己呈现的公网 IPv4 是多少？</span>
+curl<span class="w"> </span>-4<span class="w"> </span>https://api.ipify.org
+</code></pre></div>
+<p><code>ping -c 5</code> 是 Linux/macOS 写法。<code>traceroute</code>/<code>tracepath</code> 通常不需管理员权限，但 TCP 模式可能需要。<code>nc</code> 有多种实现，先 <code>nc -h</code> 看支持什么；不支持 <code>-4</code> 就直接用 IPv4 数字地址。</p>
+<h3 id="12-windows普通-powershell不要求管理员">1.2 Windows（普通 PowerShell，不要求管理员）<a class="headerlink" href="#12-windows普通-powershell不要求管理员" title="Permanent link">#</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c"># 5 次 ICMP 测试</span>
+<span class="n">ping</span> <span class="n">-n</span> <span class="n">5</span> <span class="n">104</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">141</span><span class="p">.</span><span class="n">83</span>
+
+<span class="c"># TCP 443 连通性；关心输出 TcpTestSucceeded</span>
+<span class="nb">Test-NetConnection</span> <span class="n">104</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">141</span><span class="p">.</span><span class="n">83</span> <span class="n">-Port</span> <span class="n">443</span>
+
+<span class="c"># 路径追踪</span>
+<span class="n">tracert</span> <span class="n">104</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">141</span><span class="p">.</span><span class="n">83</span>
+
+<span class="c"># 查询 A / AAAA</span>
+<span class="n">nslookup</span> <span class="n">-type</span><span class="p">=</span><span class="n">A</span> <span class="n">tbt73</span><span class="p">.</span><span class="n">duckdns</span><span class="p">.</span><span class="n">org</span>
+<span class="n">nslookup</span> <span class="n">-type</span><span class="p">=</span><span class="n">AAAA</span> <span class="n">tbt73</span><span class="p">.</span><span class="n">duckdns</span><span class="p">.</span><span class="n">org</span>
+
+<span class="c"># 查看公网 IPv4</span>
+<span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">4</span> <span class="n">https</span><span class="p">://</span><span class="n">api</span><span class="p">.</span><span class="n">ipify</span><span class="p">.</span><span class="n">org</span>
+</code></pre></div>
+<p><code>Test-NetConnection</code> 是 PowerShell 命令。<code>tracert</code> 用 ICMP，Linux <code>traceroute</code> 默认 UDP，协议不同，结果别直接对比。</p>
+<h3 id="13-强制对比-ipv4-和-ipv6">1.3 强制对比 IPv4 和 IPv6<a class="headerlink" href="#13-强制对比-ipv4-和-ipv6" title="Permanent link">#</a></h3>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-4<span class="w"> </span>-c<span class="w"> </span><span class="m">5</span><span class="w"> </span>tbt73.duckdns.org<span class="w">  </span><span class="c1"># Linux：IPv4 ICMP</span>
+ping<span class="w"> </span>-6<span class="w"> </span>-c<span class="w"> </span><span class="m">5</span><span class="w"> </span>tbt73.duckdns.org<span class="w">  </span><span class="c1"># Linux：IPv6 ICMP</span>
+
+curl<span class="w"> </span>--ipv4<span class="w"> </span>--connect-timeout<span class="w"> </span><span class="m">8</span><span class="w"> </span>-v<span class="w"> </span>https://tbt73.duckdns.org/
+curl<span class="w"> </span>--ipv6<span class="w"> </span>--connect-timeout<span class="w"> </span><span class="m">8</span><span class="w"> </span>-v<span class="w"> </span>https://tbt73.duckdns.org/
+
+ssh<span class="w"> </span>-4<span class="w"> </span>user@tbt73.duckdns.org
+ssh<span class="w"> </span>-6<span class="w"> </span>user@tbt73.duckdns.org
+</code></pre></div>
+<p><code>--ipv4</code>/<code>--ipv6</code> 是 curl 长选项，比短参数好记。如果 443 跑的是 VLESS，curl 会报 TLS/HTTP 错误，但只要看到 <code>Connected to ...</code> 就说明 TCP 通了。</p>
+<hr />
+<h2 id="2-ncnetcat怎么理解不用死记短参数">2. <code>nc</code>（netcat）怎么理解，不用死记短参数<a class="headerlink" href="#2-ncnetcat怎么理解不用死记短参数" title="Permanent link">#</a></h2>
+<p><code>nc</code> 是一个简单的 TCP/UDP 连接工具，<strong>不是固定一种实现</strong>。OpenBSD nc、GNU netcat、BusyBox nc 等支持的选项会不同。</p>
+<div class="highlight"><pre><span></span><code>nc<span class="w"> </span>-h<span class="w">          </span><span class="c1"># 先看自己的版本支持什么</span>
+nc<span class="w"> </span>-vz<span class="w"> </span>-w<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="m">104</span>.168.141.83<span class="w"> </span><span class="m">443</span>
+</code></pre></div>
+<p>拆开看：</p>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>英文原意</th>
+<th>实际作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nc</code></td>
+<td>netcat</td>
+<td>建立网络连接、监听或测试端口</td>
+</tr>
+<tr>
+<td><code>-v</code></td>
+<td>verbose</td>
+<td>详细输出成功或失败</td>
+</tr>
+<tr>
+<td><code>-z</code></td>
+<td>zero-I/O</td>
+<td>只检查连接，不传应用数据</td>
+</tr>
+<tr>
+<td><code>-w 8</code></td>
+<td>wait</td>
+<td>等待/超时上限设为 8 秒（实现有差别）</td>
+</tr>
+<tr>
+<td><code>104.168.141.83</code></td>
+<td>host</td>
+<td>目标地址；IPv4 数字地址不需再加 <code>-4</code></td>
+</tr>
+<tr>
+<td><code>443</code></td>
+<td>port</td>
+<td>要访问的 TCP 端口</td>
+</tr>
+</tbody>
+</table>
+<p>你遇到的 <code>nc: invalid option -- '4'</code> <strong>只说明该 nc 版本不支持 <code>-4</code>，不是 IPv4 网络故障</strong>。</p>
+<p>如何看结果：</p>
+<ul>
+<li><strong>succeeded / open</strong>：TCP 握手成功。</li>
+<li><strong>Connection refused</strong>：目标发了 RST，端口没监听或被防火墙拒绝。</li>
+<li><strong>timed out</strong>：连接超时，可能是去程、回程丢包或防火墙静默丢弃。</li>
+<li><strong>invalid option</strong>：命令语法或版本问题，和网络无关。</li>
+</ul>
+<p><code>nc -u</code> 走 UDP，但 UDP 没报错不代表对端收到。测 OpenVPN、Hysteria2 直接用实际客户端加抓包更可靠。</p>
+<hr />
+<h2 id="3-curl把连不上和应用报错分开">3. <code>curl</code>：把“连不上”和“应用报错”分开<a class="headerlink" href="#3-curl把连不上和应用报错分开" title="Permanent link">#</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># 限制连接阶段最多等待 8 秒，并显示连接过程</span>
+curl<span class="w"> </span>--ipv4<span class="w"> </span>--connect-timeout<span class="w"> </span><span class="m">8</span><span class="w"> </span>--verbose<span class="w"> </span>https://tbt73.duckdns.org/
+
+<span class="c1"># 测试原始 IPv4，但证书校验和 HTTPS 虚拟主机可能与域名不同</span>
+curl<span class="w"> </span>--ipv4<span class="w"> </span>--connect-timeout<span class="w"> </span><span class="m">8</span><span class="w"> </span>--verbose<span class="w"> </span>https://104.168.141.83/
+
+<span class="c1"># 强制使用特定 IPv4，同时保留域名、Host、TLS SNI（仅 HTTPS 服务）</span>
+curl<span class="w"> </span>--resolve<span class="w"> </span>tbt73.duckdns.org:443:104.168.141.83<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--connect-timeout<span class="w"> </span><span class="m">8</span><span class="w"> </span>--verbose<span class="w"> </span>https://tbt73.duckdns.org/
+</code></pre></div>
+<ul>
+<li><code>--connect-timeout 8</code>：包括 DNS、TCP 与 TLS 协商等连接建立过程的总等待上限（以 curl 版本和协议行为为准）。</li>
+<li><code>--verbose</code>：显示解析到哪个 IP、是否出现 <code>Connected to ...</code>、TLS 过程等。</li>
+<li><code>--resolve 域名:端口:IP</code>：临时指定该域名的解析，适合排除 DNS 引起的差异。</li>
+<li>看到 <code>Connected to ...</code> 说明 TCP 已建立。之后的证书错误、HTTP 错误属于更上层的问题。</li>
+</ul>
+<p>443 上跑 VLESS 时 curl 拿不到正常 HTTP 响应，但仍然能观察 TCP/TLS 握手阶段是否成功。</p>
+<hr />
+<h2 id="4-traceroute--tracepath--mtr路由怎么看">4. <code>traceroute</code> / <code>tracepath</code> / <code>mtr</code>：路由怎么看<a class="headerlink" href="#4-traceroute--tracepath--mtr路由怎么看" title="Permanent link">#</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># macOS/Linux：普通追踪</span>
+traceroute<span class="w"> </span><span class="m">104</span>.168.141.83
+
+<span class="c1"># Linux：无 root 友好的路径追踪（需系统已有此命令）</span>
+tracepath<span class="w"> </span><span class="m">104</span>.168.141.83
+
+<span class="c1"># Linux：若版本及权限支持，使用与实际业务更接近的 TCP 443 探测</span>
+traceroute<span class="w"> </span>-T<span class="w"> </span>-p<span class="w"> </span><span class="m">443</span><span class="w"> </span><span class="m">104</span>.168.141.83
+
+<span class="c1"># Linux：若已安装 mtr，观察延迟和丢包趋势</span>
+mtr<span class="w"> </span><span class="m">104</span>.168.141.83
+
+<span class="c1"># Windows</span>
+tracert<span class="w"> </span><span class="m">104</span>.168.141.83
+</code></pre></div>
+<p><code>traceroute</code> 利用递增 TTL / IPv6 Hop Limit 触发中间设备的超时回应。Linux 的 <code>tracepath</code> 还能帮助观察 Path MTU。<code>mtr</code> 则反复探测并展示路径状态，部分系统/模式需要额外权限或预配置。</p>
+<p><strong>怎么读每一跳？</strong></p>
+<table>
+<thead>
+<tr>
+<th>输出</th>
+<th>正确含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1  192.168.1.1</code></td>
+<td>第一跳往往是本地/内网网关</td>
+</tr>
+<tr>
+<td><code>2  10.x.x.x</code></td>
+<td>运营商/学校的私有地址段，查 ASN 无意义</td>
+</tr>
+<tr>
+<td><code>8  203.0.113.1</code></td>
+<td>示例 IP；真实输出需要再查 ASN（<code>203.0.113.0/24</code> 是文档示例网段）</td>
+</tr>
+<tr>
+<td><code>* * *</code></td>
+<td>该跳未回应探测（限速、策略等），不等于封锁</td>
+</tr>
+<tr>
+<td>某跳延迟高、下一跳正常</td>
+<td>多半是路由器控制面限速，转发面未必慢</td>
+</tr>
+</tbody>
+</table>
+<p>traceroute 每跳同时依赖去程和超时回复的回程，ECMP 还可能让探测包和真实 TCP 走不同路径。第一处 <code>*</code> 不代表封锁点。</p>
+<hr />
+<h2 id="5-dnsipasnbgp-的区别">5. DNS、IP、ASN、BGP 的区别<a class="headerlink" href="#5-dnsipasnbgp-的区别" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>A 记录</strong>：域名 → IPv4，例如 <code>104.168.141.83</code>。</li>
+<li><strong>AAAA 记录</strong>：域名 → IPv6。</li>
+<li><strong>IP 地址</strong>：一台主机或路由器接口的地址。</li>
+<li><strong>前缀/CIDR</strong>：一段地址，如 <code>x.y.z.0/24</code>（包含 256 个 IPv4 地址）。</li>
+<li><strong>ASN（自治系统号）</strong>：在 BGP 中代表一个独立路由管理域。CERNET 常见 <code>AS4538</code>，电信常见 <code>AS4134</code>，但实际出口可能有其他 AS。</li>
+<li><strong>BGP</strong>：网络之间交换“这个 IP 前缀应该从哪个 AS 方向走”的路由信息。</li>
+<li><strong>AS_PATH</strong>：某个观察点所见到的 BGP AS 序列；它并不是逐台路由器的物理转发轨迹。</li>
+</ul>
+<p>查询某跳 IP 的起源 ASN：</p>
+<div class="highlight"><pre><span></span><code>whois<span class="w"> </span>-h<span class="w"> </span>whois.cymru.com<span class="w"> </span><span class="s2">" -v 166.111.26.31"</span>
+</code></pre></div>
+<p>这里 <code>-h</code> 是 whois 的参数（指定查询服务器），<code>" -v ..."</code> 是发给 Team Cymru 的查询串，和 <code>nc -v</code> 没关系。</p>
+<hr />
+<h2 id="6-在线检测网站总表">6. 在线检测网站总表<a class="headerlink" href="#6-在线检测网站总表" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>地址</th>
+<th>适合做什么</th>
+<th>CERNET 注意事项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>17CE（一起测）</strong></td>
+<td><a href="https://www.17ce.com/traceroute">https://www.17ce.com/traceroute</a></td>
+<td>分地区/运营商路由追踪、Ping、TCPing 等</td>
+<td>有"教育网"筛选，但不保证当时有在线节点</td>
+</tr>
+<tr>
+<td><strong>ITDOG</strong></td>
+<td><a href="https://www.itdog.cn/">https://www.itdog.cn/</a></td>
+<td>电信、联通、移动及港澳台/海外的 Ping、TCPing、路由追踪、DNS</td>
+<td>截图所示选项没有教育网，电信节点 ≠ CERNET</td>
+</tr>
+<tr>
+<td><strong>RIPE Atlas</strong></td>
+<td><a href="https://atlas.ripe.net/">https://atlas.ripe.net/</a></td>
+<td>从全球分布式探针运行 Ping / traceroute / DNS 等</td>
+<td>可尝试选择 <code>AS4538</code>；须有可用探针；自定义测量需要积分</td>
+</tr>
+<tr>
+<td><strong>Globalping</strong></td>
+<td><a href="https://globalping.io/">https://globalping.io/</a></td>
+<td>全球社区探针 Ping、traceroute、MTR、DNS、HTTP</td>
+<td>支持按地点、运营商、<strong>ASN</strong> 等条件查找探针；并非保证存在 AS4538 探针</td>
+</tr>
+<tr>
+<td><strong>BGP.tools</strong></td>
+<td><a href="https://bgp.tools/as/4538">https://bgp.tools/as/4538</a></td>
+<td>查询 CERNET ASN、前缀、BGP 邻接、路由</td>
+<td>BGP 数据，不等于实时封锁名单</td>
+</tr>
+<tr>
+<td><strong>RIPEstat</strong></td>
+<td><a href="https://stat.ripe.net/">https://stat.ripe.net/</a></td>
+<td>查询 IP/ASN、BGP 可见性、历史、Looking Glass</td>
+<td>可看 BGP 路由，定位丢包设备需结合其他方法</td>
+</tr>
+<tr>
+<td><strong>Hurricane Electric BGP Toolkit</strong></td>
+<td><a href="https://bgp.he.net/">https://bgp.he.net/</a></td>
+<td>ASN、前缀、Peers/Upstreams、路由注册信息</td>
+<td>BGP 视图，不等同于实际 TCP 路径</td>
+</tr>
+<tr>
+<td><strong>Team Cymru IP→ASN</strong></td>
+<td><a href="https://www.team-cymru.com/ip-asn-mapping">https://www.team-cymru.com/ip-asn-mapping</a></td>
+<td>将 traceroute 跳点 IP 批量映射成 ASN 和前缀</td>
+<td>起源 AS ≠ 物理设备所属运营商</td>
+</tr>
+</tbody>
+</table>
+<p><strong>按问题选平台：</strong></p>
+<ol>
+<li>想知道“<strong>国内哪些运营商能连 <code>104.168.141.83:443</code></strong>”：ITDOG TCPing。</li>
+<li>想看“<strong>教育网节点能否连接、路由怎么走</strong>”：优先查看 17CE 的教育网筛选实际有没有在线节点；再试 RIPE Atlas / Globalping 的 <code>AS4538</code> 探针。</li>
+<li>想知道“<strong>某跳 IP 属于哪个 ASN、有哪些上游</strong>”：Team Cymru、BGP.tools、RIPEstat。</li>
+<li>想看“<strong>来自美国 Hostwinds 的回程</strong>”：从 Hostwinds 或美国侧探针发起测量，教育网去程 traceroute 看不到回程路径。</li>
+</ol>
+<hr />
+<h2 id="7-专项案例hostwinds-ipv4-对-cernet-不通但电信可通">7. 专项案例：Hostwinds IPv4 对 CERNET 不通，但电信可通<a class="headerlink" href="#7-专项案例hostwinds-ipv4-对-cernet-不通但电信可通" title="Permanent link">#</a></h2>
+<h3 id="已知观察">已知观察<a class="headerlink" href="#已知观察" title="Permanent link">#</a></h3>
+<ul>
+<li>Hostwinds 目标 IPv4：<code>104.168.141.83</code>。</li>
+<li>清华、复旦、上交相关校园网对该 IPv4 的连接失败；另一位同学使用中国电信和公司 Wi-Fi 可以访问。</li>
+<li>某受影响客户端发出的 TCP SYN 到达 Hostwinds（服务器上观察到 <code>SYN-RECV</code>）。</li>
+<li>客户端未完成 TCP 三次握手，443 和 39999 曾出现超时。</li>
+<li>部分其他网络及 IPv6 访问正常。</li>
+</ul>
+<h3 id="尚待排除的可能性">尚待排除的可能性<a class="headerlink" href="#尚待排除的可能性" title="Permanent link">#</a></h3>
+<ul>
+<li>多所学校不通，但各校出口、校园策略可能不同，不能直接推出"整个 CERNET 屏蔽了该 IP"。</li>
+<li>服务器 <code>SYN-RECV</code> 只说明 SYN 到了内核，SYN-ACK 是否真正从公网接口发出、回程是否被丢，仍需抓包确认。</li>
+<li>ICMP 丢包和 TCP 丢包的过滤位置和策略可以完全不同。</li>
+</ul>
+<h3 id="不需要管理员权限的最小实验">不需要管理员权限的最小实验<a class="headerlink" href="#不需要管理员权限的最小实验" title="Permanent link">#</a></h3>
+<p>每位同学用当前实际网络，在同一时间段跑下面三条：</p>
+<p><strong>Linux / macOS</strong></p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-4<span class="w"> </span>https://api.ipify.org
+nc<span class="w"> </span>-vz<span class="w"> </span>-w<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="m">104</span>.168.141.83<span class="w"> </span><span class="m">443</span>
+traceroute<span class="w"> </span><span class="m">104</span>.168.141.83
+</code></pre></div>
+<p><strong>Windows PowerShell</strong></p>
+<div class="highlight"><pre><span></span><code><span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">4</span> <span class="n">https</span><span class="p">://</span><span class="n">api</span><span class="p">.</span><span class="n">ipify</span><span class="p">.</span><span class="n">org</span>
+<span class="nb">Test-NetConnection</span> <span class="n">104</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">141</span><span class="p">.</span><span class="n">83</span> <span class="n">-Port</span> <span class="n">443</span>
+<span class="n">tracert</span> <span class="n">104</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">141</span><span class="p">.</span><span class="n">83</span>
+</code></pre></div>
+<p>记录实验表：</p>
+<table>
+<thead>
+<tr>
+<th>时间（注明时区）</th>
+<th>来源地点/运营商</th>
+<th>公网出口 IPv4</th>
+<th>出口 ASN</th>
+<th>目标 IP/端口</th>
+<th>TCP 成功？</th>
+<th>路由报告链接/文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>待填</td>
+<td>清华校园网</td>
+<td>待填</td>
+<td>待查</td>
+<td><code>104.168.141.83:443</code></td>
+<td>失败（已有报告）</td>
+<td>待填</td>
+</tr>
+<tr>
+<td>待填</td>
+<td>复旦校园网</td>
+<td>待填</td>
+<td>待查</td>
+<td>同上</td>
+<td>失败（已有报告）</td>
+<td>待填</td>
+</tr>
+<tr>
+<td>待填</td>
+<td>上交校园网</td>
+<td>待填</td>
+<td>待查</td>
+<td>同上</td>
+<td>失败（已有报告）</td>
+<td>待填</td>
+</tr>
+<tr>
+<td>待填</td>
+<td>中国电信</td>
+<td>待填</td>
+<td>待查</td>
+<td>同上</td>
+<td>成功（已有报告）</td>
+<td>待填</td>
+</tr>
+<tr>
+<td>待填</td>
+<td>公司 Wi-Fi</td>
+<td>待填</td>
+<td>待查</td>
+<td>同上</td>
+<td>成功（已有报告）</td>
+<td>待填</td>
+</tr>
+</tbody>
+</table>
+<p>共享截图或日志前给公网 IP 打码。确认没开代理/WARP/VPN，否则出口 IP 不是本地运营商的。</p>
+<h3 id="hostwinds-侧的验证需要管理员root-权限">Hostwinds 侧的验证（<strong>需要管理员/root 权限</strong>）<a class="headerlink" href="#hostwinds-侧的验证需要管理员root-权限" title="Permanent link">#</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># 先看发往客户端公网 IP 选择哪条路由</span>
+ip<span class="w"> </span>-4<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span>CLIENT_PUBLIC_IPV4
+
+<span class="c1"># 目标连接时抓包：核实 SYN 是否到达、SYN-ACK 是否真正发出</span>
+sudo<span class="w"> </span>tcpdump<span class="w"> </span>-nni<span class="w"> </span>any<span class="w"> </span><span class="s1">'host CLIENT_PUBLIC_IPV4 and tcp port 443'</span>
+
+<span class="c1"># 反方向路由探测（不是 SYN-ACK 的完全等价替代）</span>
+traceroute<span class="w"> </span>CLIENT_PUBLIC_IPV4
+</code></pre></div>
+<p><strong>抓包阅读方法：</strong></p>
+<ul>
+<li>客户端 <code>SYN</code> 到服务器、服务器无 <code>SYN-ACK</code>：优先检查本机防火墙、监听端口、策略路由。</li>
+<li>服务器网卡出现 <code>SYN-ACK</code>、客户端网卡没有：回程链路/入口过滤问题；仍需上游或校园网网关协助进一步精确定位。</li>
+<li>客户端收到 <code>SYN-ACK</code> 但没有回 <code>ACK</code>：检查客户端系统、防火墙、连接跟踪、抓包位置。</li>
+<li>服务器抓到完整三次握手：再检查 TLS、SSH、VLESS、OpenVPN 等应用层。</li>
+</ul>
+<h3 id="判断哪些-hostwinds-ip-被-cernet-阻断">判断哪些 Hostwinds IP 被 CERNET 阻断<a class="headerlink" href="#判断哪些-hostwinds-ip-被-cernet-阻断" title="Permanent link">#</a></h3>
+<p>在自己有授权的目标之间做对照：同一 CERNET 测点、同一端口、相近时间，测试不同的 Hostwinds IPv4；再用电信节点验证。同一前缀普遍失败说明前缀相关异常，但不等于黑名单。别对别人的 IP 段做大规模扫描。</p>
+<h3 id="可能的解决办法">可能的解决办法<a class="headerlink" href="#可能的解决办法" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>IPv6 正常就优先使用 IPv6</strong>：如 <code>ssh -6</code>、应用配置 AAAA 直连。</li>
+<li><strong>换 Hostwinds IPv4 / 不同前缀</strong>：如果怀疑当前地址或回程前缀问题，先验证新地址的 CERNET 可达性。</li>
+<li><strong>改变出口路径</strong>：中转 VPS、Cloudflare Tunnel、WARP 等，选定后分别验证 TCP/UDP 可用性。</li>
+<li><strong>运营商排障</strong>：提交双向抓包、时间、源/目的公网 IP、端口、TCP 四元组和路径报告给 Hostwinds 与校园网运维。</li>
+</ul>
+<hr />
+<h2 id="8-一分钟选工具按问题">8. 一分钟选工具（按问题）<a class="headerlink" href="#8-一分钟选工具按问题" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>你的问题</th>
+<th>首选方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>域名是 IPv4 还是 IPv6？</td>
+<td><code>dig A</code> / <code>dig AAAA</code></td>
+</tr>
+<tr>
+<td>远端 IP 完全不通？</td>
+<td>先 <code>ping</code>，但紧跟 TCP 端口测试</td>
+</tr>
+<tr>
+<td>443 端口能连吗？</td>
+<td><code>nc -vz -w 8 IP 443</code> / Windows <code>Test-NetConnection IP -Port 443</code></td>
+</tr>
+<tr>
+<td>不想记 nc 参数？</td>
+<td>Windows 用 <code>Test-NetConnection</code>；Linux/macOS 可用 <code>curl --connect-timeout 8 --verbose URL</code>（仅适合对应协议）</td>
+</tr>
+<tr>
+<td>没 sudo 想看路由？</td>
+<td>Linux <code>tracepath</code> / <code>traceroute</code>；Windows <code>tracert</code></td>
+</tr>
+<tr>
+<td>想查学校出口公网 IP？</td>
+<td><code>curl -4 https://api.ipify.org</code></td>
+</tr>
+<tr>
+<td>想比较国内三大运营商？</td>
+<td>ITDOG TCPing / 路由追踪</td>
+</tr>
+<tr>
+<td>专门测试 CERNET？</td>
+<td>17CE 教育网筛选（先确认探针），RIPE Atlas / Globalping ASN 探针</td>
+</tr>
+<tr>
+<td>想查某一跳属于哪家？</td>
+<td>Team Cymru IP→ASN，BGP.tools</td>
+</tr>
+<tr>
+<td>想证明第 2 次 TCP 握手丢在哪里？</td>
+<td>两端 <code>tcpdump</code> + 网关/上游协助；单靠 traceroute 不够</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-参数速记优先记含义不记字母">9. 参数速记：优先记含义，不记字母<a class="headerlink" href="#9-参数速记优先记含义不记字母" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>完整写法 / 缩写</th>
+<th>含义</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--ipv4</code>（curl）</td>
+<td>只选 IPv4</td>
+<td><code>curl --ipv4 URL</code></td>
+</tr>
+<tr>
+<td><code>--ipv6</code>（curl）</td>
+<td>只选 IPv6</td>
+<td><code>curl --ipv6 URL</code></td>
+</tr>
+<tr>
+<td><code>--connect-timeout 8</code>（curl）</td>
+<td>连接阶段最长等 8 秒</td>
+<td><code>curl --connect-timeout 8 URL</code></td>
+</tr>
+<tr>
+<td><code>--verbose</code>（curl）</td>
+<td>显示详细过程</td>
+<td><code>curl --verbose URL</code></td>
+</tr>
+<tr>
+<td><code>-c 5</code>（Linux/macOS ping）</td>
+<td>发 5 个包，<code>count</code></td>
+<td><code>ping -c 5 IP</code></td>
+</tr>
+<tr>
+<td><code>-n 5</code>（Windows ping）</td>
+<td>发 5 个包</td>
+<td><code>ping -n 5 IP</code></td>
+</tr>
+<tr>
+<td><code>-v</code>（nc）</td>
+<td>详细输出，<code>verbose</code></td>
+<td><code>nc -v ...</code></td>
+</tr>
+<tr>
+<td><code>-z</code>（nc）</td>
+<td>零数据，仅探测连接</td>
+<td><code>nc -z ...</code></td>
+</tr>
+<tr>
+<td><code>-w 8</code>（nc）</td>
+<td>等待上限 8 秒，<code>wait</code></td>
+<td><code>nc -w 8 ...</code></td>
+</tr>
+<tr>
+<td><code>-T</code>（部分 Linux traceroute）</td>
+<td>使用 TCP 探测</td>
+<td><code>traceroute -T -p 443 IP</code></td>
+</tr>
+<tr>
+<td><code>-p 443</code>（traceroute）</td>
+<td>目标探测端口，<code>port</code></td>
+<td><code>traceroute -T -p 443 IP</code></td>
+</tr>
+<tr>
+<td><code>-n</code>（traceroute）</td>
+<td>数字地址，不反查名称</td>
+<td><code>traceroute -n IP</code></td>
+</tr>
+<tr>
+<td><code>-4</code> / <code>-6</code></td>
+<td>在**支持该选项的命令**里选 IP 版本</td>
+<td>不是所有 <code>nc</code> 都支持</td>
+</tr>
+<tr>
+<td><code>-Port 443</code>（PowerShell）</td>
+<td>指定 TCP 端口</td>
+<td><code>Test-NetConnection IP -Port 443</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-参考链接">10. 参考链接<a class="headerlink" href="#10-参考链接" title="Permanent link">#</a></h2>
+<ul>
+<li>17CE 路由追踪：<a href="https://www.17ce.com/traceroute">https://www.17ce.com/traceroute</a></li>
+<li>ITDOG：<a href="https://www.itdog.cn/">https://www.itdog.cn/</a></li>
+<li>RIPE Atlas 使用说明：<a href="https://atlas.ripe.net/docs/getting-started/user-defined-measurements">https://atlas.ripe.net/docs/getting-started/user-defined-measurements</a></li>
+<li>Globalping：<a href="https://globalping.io/">https://globalping.io/</a></li>
+<li>RIPEstat：<a href="https://stat.ripe.net/">https://stat.ripe.net/</a></li>
+<li>BGP.tools CERNET：<a href="https://bgp.tools/as/4538">https://bgp.tools/as/4538</a></li>
+<li>Hurricane Electric BGP Toolkit：<a href="https://bgp.he.net/">https://bgp.he.net/</a></li>
+<li>Team Cymru IP→ASN：<a href="https://www.team-cymru.com/ip-asn-mapping">https://www.team-cymru.com/ip-asn-mapping</a></li>
+<li>Linux <code>tracepath</code> 手册：<a href="https://man7.org/linux/man-pages/man8/tracepath.8.html">https://man7.org/linux/man-pages/man8/tracepath.8.html</a></li>
+<li>Linux <code>traceroute</code> 手册：<a href="https://man7.org/linux/man-pages/man8/traceroute.8.html">https://man7.org/linux/man-pages/man8/traceroute.8.html</a></li>
+<li>Windows <code>Test-NetConnection</code> 官方文档：<a href="https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection">https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection</a></li>
+</ul>
+<blockquote>
+<p>一个测试回答一个问题。各层证据各管各的，拼起来才有意义。</p>
+</blockquote>
+
+  <hr>
+<div class="md-source-file">
+  <small>
+    
+      Last update:
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="2026年11月7日 10:02:37 UTC"><span class="timeago" datetime="2026-11-07T10:02:37+00:00" locale="zh"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="2026年11月7日 10:02:37 UTC">2026-11-07</span>
+      
+        <br>
+        Created:
+        <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="2026年11月7日 10:02:37 UTC"><span class="timeago" datetime="2026-11-07T10:02:37+00:00" locale="zh"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="2026年11月7日 10:02:37 UTC">2026-11-07</span>
+      
+    
+  </small>
+</div>
+
+
+
+
+
+
+<script src="https://giscus.app/client.js"
+        data-repo="tianbaiting/tianbaiting.github.io"
+        data-repo-id="R_kgDOOB38lw"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOOB38l84Comp4"
+        data-mapping="url"
+        data-strict="1"
+        data-reactions-enabled="1"
+        data-emit-metadata="1"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+</script>
+  <script>
+    if (document.querySelector("body").getAttribute("data-md-color-scheme") === "slate") {
+      var giscus = document.querySelector("script[src*=giscus]")
+      giscus.setAttribute("data-theme", "https://gcore.jsdelivr.net/gh/TonyCrane/note/docs/css/giscus.css") 
+    }
+  </script>
+
+                  
+                </article>
+              </div>
+            
+            
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var tab,labels=set.querySelector(".tabbed-labels");for(tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+          </div>
+          
+            <a href="#" class="md-top md-icon" data-md-component="top" hidden>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12Z"/></svg>
+              Back to top
+            </a>
+          
+        </main>
+        
+          <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+        
+      </div>
+      <div class="md-dialog" data-md-component="dialog">
+        <div class="md-dialog__inner md-typeset"></div>
+      </div>
+      
+      <script id="__config" type="application/json">{"base": "../../../..", "features": ["tabs", "content.tabs.link", "search.highlight", "navigation.top", "navigation.tracking", "navigation.tabs", "navigation.indexes", "search.share"], "search": "../../../../assets/javascripts/workers/search.e5c33ebb.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+      
+      
+        <script src="../../../../assets/javascripts/bundle.ba449ae6.min.js"></script>
+        
+          <script src="../../../../js/timeago.min.js"></script>
+        
+          <script src="../../../../js/timeago_mkdocs_material.js"></script>
+        
+          <script src="../../../../js/timeago.min.js"></script>
+        
+          <script src="../../../../js/timeago_mkdocs_material.js"></script>
+        
+          <script src="../../../../js/mathjax.js"></script>
+        
+          <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+        
+          <script src="https://d3js.org/d3.v7.min.js"></script>
+        
+          <script src="../../../../js/scheme.js"></script>
+        
+          <script src="../../../../js/graph.js"></script>
+        
+      
+    </body>
+  </html>
+  
